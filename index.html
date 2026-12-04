@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ShopEase</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#products">Products</a>
+            <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to ShopEase</h1>
+        <p>Your one-stop destination for quality electronics, fashion, and lifestyle products.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <section id="products" class="container">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="img-placeholder">Wireless Headphones</div>
+                <h3>Wireless Headphones</h3>
+                <p class="price">₹2,499</p>
+                <p>Noise-canceling over-ear Bluetooth headphones with 30-hour battery life.</p>
+                <button onclick="addToCart('Wireless Headphones', 2499)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="img-placeholder">Smart Watch</div>
+                <h3>Smart Fitness Watch</h3>
+                <p class="price">₹3,999</p>
+                <p>AMOLED display, heart rate monitor, step counter, and waterproof design.</p>
+                <button onclick="addToCart('Smart Fitness Watch', 3999)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="img-placeholder">Laptop Backpack</div>
+                <h3>Waterproof Laptop Backpack</h3>
+                <p class="price">₹1,299</p>
+                <p>Anti-theft travel bag with USB charging port for up to 15.6-inch laptops.</p>
+                <button onclick="addToCart('Waterproof Laptop Backpack', 1299)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="img-placeholder">Mechanical Keyboard</div>
+                <h3>RGB Mechanical Keyboard</h3>
+                <p class="price">₹3,199</p>
+                <p>Tactile blue switches with customizable LED backlighting for coding and gaming.</p>
+                <button onclick="addToCart('RGB Mechanical Keyboard', 3199)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ShopEase E-Commerce System | BCA Project - HRIT University, Ghaziabad</p>
+    </footer>
+
+    <script>
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existing = cart.find(i => i.name === name);
+            if (existing) { existing.qty += 1; } else { cart.push({name, price, qty: 1}); }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(name + ' added to cart!');
+        }
+        updateCartCount();
+    </script>
+</body>
+</html>

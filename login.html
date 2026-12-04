@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Register - ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ShopEase</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <div class="form-container">
+        <h2>User Login</h2>
+        <form action="backend.php" method="POST">
+            <input type="hidden" name="action" value="login">
+            <label>Email Address</label>
+            <input type="email" name="email" required placeholder="student@hrit.edu.in">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Enter password">
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <hr>
+        <h2>New User Registration</h2>
+        <form action="backend.php" method="POST">
+            <input type="hidden" name="action" value="register">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required placeholder="Enter full name">
+            <label>Email Address</label>
+            <input type="email" name="email" required placeholder="Enter email">
+            <label>Phone Number</label>
+            <input type="text" name="phone" required placeholder="10-digit mobile number">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Create password">
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+</body>
+</html>
